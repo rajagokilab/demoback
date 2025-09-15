@@ -11,7 +11,7 @@ ALLOWED_HOSTS = ['*']
 # settings.py
 STATIC_URL = '/assets/'
 STATICFILES_DIRS = [
-    BASE_DIR / "frontend",  # backend/frontend
+    BASE_DIR / "frontend", 
 ]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
@@ -50,9 +50,11 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:8000",
+    # "http://127.0.0.1:8000",
     "http://localhost:5173",
-    "https://bikefrontend-nu.vercel.app"  # React dev server
+    "http://127.0.0.1:5173",
+    "https://bikefrontend-nu.vercel.app",
+    # "https://bikebackend-4.onrender.com",
 ]
 
 AUTH_USER_MODEL = 'users.CustomUser'

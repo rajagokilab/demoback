@@ -32,3 +32,20 @@ class FrontendAppView(View):
             with open(build_index, encoding="utf-8") as f:
                 return HttpResponse(f.read())
         return HttpResponse("React build not found", status=501)
+
+# backend/views.py
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+@api_view(['GET'])
+def api_root(request):
+    return Response({
+        "message": "Welcome to the SecondHandBike API",
+        "endpoints": {
+            "bikes": "/api/bikes/",
+            "sell": "/api/sell/valuation/",
+            # "payments": "/api/payments/",
+            "users": "/api/users/",
+            "contact": "/api/contact/"
+        }
+    })

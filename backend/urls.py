@@ -8,32 +8,52 @@ import os
 from django.urls import path, include, re_path
 from .views import FrontendAppView
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
 
-    # API routes
-    path('', include('bikes.urls')),
-    path('sell/', include('sellbike.urls')),
+#     # API routes
+#     path('', include('bikes.urls')),
+#     path('sell/', include('sellbike.urls')),
+#     path('api/payments/', include('payments.urls')),
+#     path('api/auth/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+#     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+#     path('api/users/', include('users.urls')),
+#     path('api/contact/', include('contact.urls')),
+#     re_path(r'^.*$', FrontendAppView.as_view(), name='frontend'),
+
+# ]
+
+# # Serve frontend static assets before the catch-all
+# if settings.DEBUG:
+#     urlpatterns += static(
+#         settings.STATIC_URL,
+#         document_root=os.path.join(settings.BASE_DIR.parent, 'frontend', 'dist', 'assets')
+#     )
+#     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+# # Catch-all route (React app)
+# urlpatterns += [
+#     re_path(r'^.*$', FrontendAppView.as_view()),
+
+# ]
+
+
+
+
+from django.contrib import admin
+from django.urls import path, include
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from backend.views import api_root   # <-- import here
+
+urlpatterns = [
+    path('', api_root),  # GET / returns JSON welcome message
+    path('admin/', admin.site.urls),
+    path('api/bikes/', include('bikes.urls')),
+    path('api/sell/', include('sellbike.urls')),
     path('api/payments/', include('payments.urls')),
     path('api/auth/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/users/', include('users.urls')),
     path('api/contact/', include('contact.urls')),
-    re_path(r'^.*$', FrontendAppView.as_view(), name='frontend'),
-
-]
-
-# Serve frontend static assets before the catch-all
-if settings.DEBUG:
-    urlpatterns += static(
-        settings.STATIC_URL,
-        document_root=os.path.join(settings.BASE_DIR.parent, 'frontend', 'dist', 'assets')
-    )
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
-
-# Catch-all route (React app)
-urlpatterns += [
-    re_path(r'^.*$', FrontendAppView.as_view()),
-
 ]

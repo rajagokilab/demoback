@@ -1,7 +1,13 @@
+# from django.urls import path
+# from .views import SellBikePageView, bike_valuation
+
+# urlpatterns = [
+#     path('', SellBikePageView.as_view(), name='sell-bike-page'),   # /sell/
+#     path('valuation/', bike_valuation, name='bike-valuation'),      # /sell/valuation/
+# ]
 from django.urls import path
-from .views import SellBikePageView, bike_valuation
+from .views import bike_valuation
 
 urlpatterns = [
-    path('', SellBikePageView.as_view(), name='sell-bike-page'),   # /sell/
-    path('valuation/', bike_valuation, name='bike-valuation'),      # /sell/valuation/
+    path('valuation/', bike_valuation, name='bike-valuation'),  # POST /api/sell/valuation/
 ]
